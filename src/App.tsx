@@ -18,7 +18,7 @@ import { useDesignScale } from './hooks/useDesignScale'
  *
  * Abaixo de 1024px o show de 820svh vira a abertura curta (`MobileStage`)
  * + os beneficios em rolagem nativa (`Story`). De 1024 para cima o `Stage`
- * do Figma segue intacto. Rua 902, lista de abertura e rodape sao iguais
+ * do Figma segue intacto. Rua 1910, lista de abertura e rodape sao iguais
  * nos dois.
  *
  * As paginas institucionais (empresa, atuacao, destino, contato) seguem

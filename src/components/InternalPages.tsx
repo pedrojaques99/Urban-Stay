@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import type { CSSProperties, FormEvent } from 'react'
-import { CORPORATE, INTERNAL, INTERNAL_LAYOUT } from '../design'
+import { CORPORATE, INTERNAL, INTERNAL_LAYOUT, SITE } from '../design'
 import type { CorporatePage } from './Corporate'
 import { imgProps } from '../lib/img'
 import { MaskTitle, RevealPhoto, Rise } from './Reveal'
@@ -96,7 +96,7 @@ function Destination() {
       <div className="destination-story__copy">
         <p className="internal-eyebrow">{content.label}</p>
         <MaskTitle id="destination-story-title" text={lines(content.statement)} />
-        <Rise>{content.paragraphs.map(text => <p key={text}>{text}</p>)}<a className="internal-link" href={content.mapHref} target="_blank" rel="noreferrer">{content.mapLabel}<span aria-hidden="true"><ArrowUpRightIcon /></span></a><p className="internal-note">{content.note}</p></Rise>
+        <Rise>{content.paragraphs.map(text => <p key={text}>{text}</p>)}<a className="internal-link" href={content.mapHref} target="_blank" rel="noreferrer">{content.mapLabel}<span aria-hidden="true"><ArrowUpRightIcon /></span></a>{content.note && <p className="internal-note">{content.note}</p>}</Rise>
       </div>
       <Photograph photo={content.detailPhoto} box={0.72} sizes="(max-width: 1023px) 84vw, 40vw" moldura />
     </section>
@@ -122,8 +122,8 @@ function Contact() {
     <header className="internal-frame contact-cover"><PageLabel page="contato" /><div><MaskTitle as="h1" text={content.title} onMount /><Rise as="p">{content.lead}</Rise></div></header>
     <section className="internal-frame contact-desk" aria-labelledby="contact-form-title">
       <Rise className="contact-address">
-        <dl><dt>{content.emailLabel}</dt><dd className="contact-address__email">{details.email}</dd><dt>{content.phoneLabel}</dt><dd>{details.phone}</dd><dt>{content.addressLabel}</dt><dd>{details.address}</dd></dl>
-        <p className="internal-note">{content.note}</p>
+        <dl><dt>{content.emailLabel}</dt><dd className="contact-address__email"><a href={`mailto:${SITE.footer.email}`}>{details.email}</a></dd><dt>{content.phoneLabel}</dt><dd><a href={SITE.footer.phoneHref}>{details.phone}</a></dd><dt>{content.whatsappLabel}</dt><dd><a href={SITE.footer.whatsappHref} target="_blank" rel="noopener">{details.whatsapp}</a></dd><dt>{content.addressLabel}</dt><dd>{details.address}</dd></dl>
+        {content.note && <p className="internal-note">{content.note}</p>}
         <details className="contact-company"><summary>{content.companyLabel}<span aria-hidden="true"><PlusIcon /></span></summary><p>{details.company}<br />{details.registration}</p></details>
       </Rise>
       <form className="contact-form" onSubmit={prepare} onChange={() => { setSummary(''); setStatus('') }}>

@@ -75,7 +75,7 @@ const photoSettle = {
 }
 
 /* ------------------------------------------------------------------
-   Rua 902 — o lugar. Mare Funda, colchetes da marca, faixa vertical.
+   Rua 1910 — o lugar. Mare Funda, colchetes da marca, faixa vertical.
    ------------------------------------------------------------------ */
 export function Place() {
   const ref = useRef<HTMLElement>(null)
@@ -269,6 +269,11 @@ export function Footer({ cta = true }: { cta?: boolean }) {
         <div className="site-footer__about">
           <p>{SITE.footer.line}</p>
           <p className="site-footer__endorse">{SITE.footer.endorsement}</p>
+          <address className="site-footer__contacts" aria-label={SITE.footer.contactsLabel}>
+            <a href={`mailto:${SITE.footer.email}`}>{SITE.footer.email}</a>
+            <a href={SITE.footer.phoneHref}>{SITE.footer.phone}</a>
+            <a href={SITE.footer.whatsappHref} target="_blank" rel="noopener">{SITE.footer.whatsapp}</a>
+          </address>
         </div>
         <nav className="site-footer__nav" aria-label={SITE.footer.navLabel}>
           <a href="/">{SITE.footer.home}</a>

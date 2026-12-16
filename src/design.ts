@@ -200,7 +200,7 @@ export const CARDS: CardSpec[] = [
     slot: { x: COL_L, y: 335.7055 },
     benefit: {
       title: 'A gente cuidou de tudo.',
-      lead: 'O mar começa na sua janela.',
+      lead: 'A cidade começa na sua janela.',
     },
     depth: 1,
   },
@@ -275,11 +275,11 @@ export const SITE = {
     counter: (n: number, total: number) => `Benefício ${n} de ${total}`,
   },
 
-  /* Figma 9111:4 — manifesto entre o show e a Rua 902 */
+  /* Figma 9111:4 — manifesto entre o show e a Rua 1910 */
   manifesto: {
     body: [
-      'Você volta lembrando do bar cheio, da praia lotada, da fila do posto às três da manhã. Do quarto, nunca. Aqui a gente cuidou de tudo.',
-      'O ar frio quando a porta abre e o cheiro chega antes de você, o banho depois da areia, a cama depois das cinco.',
+      // VSN-907: o primeiro paragrafo (lembrancas negativas) saiu a pedido do cliente
+      'O ar fresco quando a porta abre, a limpeza em dia e tudo organizado, o banho revigorante depois da areia, e, por fim, aquela cama que abraça depois do agito. São pequenos prazeres que transformam.',
     ],
   },
 
@@ -303,16 +303,16 @@ export const SITE = {
   },
 
   place: {
-    bracket: 'Rua 902, Balneário Camboriú',
+    bracket: 'Rua\u00a01910, nº\u00a031, Balneário Camboriú',
     title: 'A praia de dia. A cidade de noite.',
-    body: 'A areia fica logo ali, o café da esquina abre cedo e a noite de BC não tem hora para acabar. A gente fica no meio de tudo, a poucos passos de cada um.',
+    body: 'A areia fica logo ali. Os restaurantes, as lojas, as atrações também. A gente fica no meio de tudo, a poucos passos de cada um.',
     photoAlt: 'Silhueta na janela com a cidade e o mar ao entardecer',
     strip: 'Urban Stay',
   },
 
   lista: {
     title: 'A moldura está quase pronta.',
-    body: 'Abrimos em breve na Rua 902. Deixa seu contato e fica sabendo da abertura antes de a agenda abrir.',
+    body: 'Abrimos em breve na Rua\u00a01910, nº\u00a031. Deixa seu contato e fica sabendo da abertura antes de a agenda abrir.',
     name: 'Nome',
     phone: 'WhatsApp',
     phoneHint: 'Com DDD',
@@ -328,7 +328,14 @@ export const SITE = {
   },
 
   footer: {
-    line: 'Hospedagem urbana na Rua 902, Balneário Camboriú.',
+    line: 'Hospedagem urbana na Rua\u00a01910, nº\u00a031, Balneário Camboriú.',
+    /** canais oficiais (VSN-907, 12/2026) */
+    contactsLabel: 'Contatos',
+    email: 'reservas@urbanstaybc.com.br',
+    phone: '47 2104-4000',
+    phoneHref: 'tel:+554721044000',
+    whatsapp: 'WhatsApp 47 99260-9636',
+    whatsappHref: 'https://wa.me/5547992609636',
     /** endosso da marca-mae (Estrategia.pdf). Confirmar com o cliente. */
     endorsement: 'Um projeto D’Sintra.',
     navLabel: 'Navegação do rodapé',
@@ -405,7 +412,7 @@ export const CORPORATE = {
     { title: 'Um lugar de encontros', text: 'A cidade é também feita de conversas, pausas e trajetos cotidianos. Nosso olhar vai além da paisagem para considerar as relações que dão sentido a estar aqui.' },
   ],
   contact: {
-    email: 'comercial@urbanstay.example', phone: '+55 (00) 00000-0000', company: '[Razão social da Urban Stay]', registration: '[CNPJ a informar]', address: '[Endereço comercial a informar] · Balneário Camboriú, SC',
+    email: 'reservas@urbanstaybc.com.br', phone: '47 2104-4000', whatsapp: '47 99260-9636', company: 'Hotel D’Sintra Ltda', registration: 'CNPJ 04.223.238/0001-37', address: 'Rua\u00a01910, nº\u00a031 · Balneário Camboriú, SC',
     notice: 'Dados de demonstração. Os canais oficiais serão informados em breve.',
     formTitle: 'Apresente sua proposta.', formBody: 'Prepare uma mensagem para nossa equipe. Neste protótipo, você pode copiar o resumo; nenhum dado é enviado.',
     name: 'Seu nome', organization: 'Empresa', reply: 'E-mail para retorno', subject: 'Assunto', message: 'Como podemos conversar?',
@@ -447,10 +454,10 @@ export const INTERNAL = {
   },
   activity: {
     title: 'Nossa atuação.',
-    intro: 'Hospedagem, parcerias e assuntos comerciais. Encontre o caminho para falar com a Urban Stay.',
+    intro: 'Locação de curto prazo, com foco na experiência num ambiente bem localizado, confortável e funcional durante a viagem.',
     label: 'Áreas de atuação',
     items: [
-      { title: 'Hospitalidade', tag: 'A experiência de ficar', text: 'A hospedagem está no centro da marca. Nossas referências vêm do uso dos espaços: a cama depois da praia, a conversa na varanda, a cidade pela janela.', detail: 'Conheça a apresentação da Urban Stay e o universo que orienta sua identidade.', link: 'Sobre a Urban Stay', href: '/empresa.html', image: '/img/bed.png', alt: 'Cama desfeita iluminada pelo sol' },
+      { title: 'Hospitalidade', tag: 'A experiência de ficar', text: 'A locação está no centro da nossa marca. Nossa essência vem da experiência de ocupar o espaço: o descanso na cama depois da praia, a conversa na varanda, o movimento da cidade pela janela. É sobre ter um lugar para chamar de seu durante a viagem, com liberdade para viver cada momento e aproveitar tudo o que está ao redor.', detail: 'Conheça a apresentação da Urban Stay e o universo que orienta sua identidade.', link: 'Sobre a Urban Stay', href: '/empresa.html', image: '/img/bed.png', alt: 'Cama desfeita iluminada pelo sol' },
       { title: 'Parcerias', tag: 'Marcas e projetos', text: 'Tem uma proposta que envolve a Urban Stay? Apresente sua marca, o projeto e o tipo de participação que você imagina.', detail: 'Inclua o escopo, o período previsto e uma pessoa de contato para a conversa.', link: 'Apresentar uma parceria', href: '/contato.html?assunto=Parcerias', image: '/img/memoir-terrace.png', alt: 'Encontro na varanda ao entardecer' },
       { title: 'Comercial', tag: 'Empresas e fornecedores', text: 'Este é o espaço para apresentar produtos, serviços ou uma proposta comercial à Urban Stay.', detail: 'Conte o que sua empresa faz e acrescente as informações necessárias para avaliar a proposta.', link: 'Contato comercial', href: '/contato.html?assunto=Comercial', image: '/img/memoir-sunset.png', alt: 'Mesa posta na varanda com o mar ao fundo' },
     ],
@@ -463,13 +470,13 @@ export const INTERNAL = {
     paragraphs: ['Uma faixa de mar, edifícios altos e a vida da orla. Balneário Camboriú é o cenário da Urban Stay.', 'Aqui, a paisagem urbana participa da estadia. Aparece pela janela, acompanha o café e muda com a luz do dia.'],
     mapLabel: 'Abrir mapa da cidade',
     mapHref: 'https://www.google.com/maps/search/?api=1&query=Balne%C3%A1rio+Cambori%C3%BA+Santa+Catarina',
-    note: 'Mapa de Balneário Camboriú. O endereço da Urban Stay será informado no contato.',
+    note: 'Mapa de Balneário Camboriú. A Urban Stay fica na Rua\u00a01910, nº\u00a031.',
     detailPhoto: { src: '/img/memoir-sunset.png', alt: 'Vista do mar a partir de uma mesa na varanda', caption: 'O mar acompanha a mesa.' },
   },
   contact: {
     title: 'Contato.', lead: 'Comercial, parcerias\ne imprensa.',
-    note: 'Dados ilustrativos. Canais oficiais a confirmar.',
-    emailLabel: 'E-mail comercial', phoneLabel: 'Telefone', addressLabel: 'Endereço', companyLabel: 'Dados da empresa',
+    note: '',
+    emailLabel: 'E-mail', phoneLabel: 'Telefone', whatsappLabel: 'WhatsApp', addressLabel: 'Endereço', companyLabel: 'Dados da empresa',
     formTitle: 'Escreva para a Urban Stay',
     formNote: 'Formulário demonstrativo: a mensagem pode ser copiada, mas ainda não é enviada.',
     name: 'Nome', organization: 'Empresa', email: 'E-mail', subject: 'Assunto', message: 'Mensagem',
