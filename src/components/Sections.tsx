@@ -8,6 +8,7 @@ import { DUR, EASE_MASK, riseIn } from '../lib/motion'
 import { MaskTitle, Rise } from './Reveal'
 import { FooterMark } from './FooterMark'
 import { Rail } from './Rail'
+import { LoopRail } from './LoopRail'
 import { usePointerParallax } from '../hooks/usePointerParallax'
 import { imgProps } from '../lib/img'
 
@@ -113,36 +114,49 @@ export function Place() {
 
 /* ------------------------------------------------------------------
    Depoimentos — Figma 9111:2336. PLACEHOLDER: ver SITE.depoimentos.
-   No celular os cards viram uma fita com scroll-snap nativo.
+   Fita infinita (`LoopRail`, 12/2026): anda sozinha, para no hover, no
+   botao de pausa e fora da tela, o scroll empurra o ritmo e o dedo arrasta
+   com inercia. Com reduced motion volta o `Rail` de snap nativo.
    ------------------------------------------------------------------ */
 export function Depoimentos() {
-  const { title, stars, items, railLabel, prev, next } = SITE.depoimentos
+  const { title, stars, items, railLabel, prev, next, pause, play } = SITE.depoimentos
+  const reduced = useReducedMotion()
+  const card = (item: (typeof items)[number]) => (
+    <figure>
+      <span className="depoimento__stars" role="img" aria-label={stars}>
+        {Array.from({ length: 5 }, (_, n) => <StarIcon key={n} weight="fill" aria-hidden="true" />)}
+      </span>
+      <blockquote className="depoimento__quote">“{item.quote}”</blockquote>
+      <figcaption className="depoimento__author">
+        <img {...imgProps(item.avatar, '44px')} alt="" loading="lazy" decoding="async" />
+        <span>
+          <strong>{item.name}</strong>
+          <span>{item.role}</span>
+        </span>
+      </figcaption>
+    </figure>
+  )
   return (
     <section className="depoimentos">
       <div className="site-frame">
         <MaskTitle text={title} className="caps depoimentos__title" />
       </div>
-      <Rail className="depoimentos__rail" label={railLabel} prevLabel={prev} nextLabel={next}>
-        {items.map((item, i) => (
-          <li key={i} className="rail__item">
-            <Rise className="depoimento" delay={i * 0.08}>
-              <figure>
-                <span className="depoimento__stars" role="img" aria-label={stars}>
-                  {Array.from({ length: 5 }, (_, n) => <StarIcon key={n} weight="fill" aria-hidden="true" />)}
-                </span>
-                <blockquote className="depoimento__quote">“{item.quote}”</blockquote>
-                <figcaption className="depoimento__author">
-                  <img {...imgProps(item.avatar, '44px')} alt="" loading="lazy" decoding="async" />
-                  <span>
-                    <strong>{item.name}</strong>
-                    <span>{item.role}</span>
-                  </span>
-                </figcaption>
-              </figure>
-            </Rise>
-          </li>
-        ))}
-      </Rail>
+      {reduced ? (
+        <Rail className="depoimentos__rail" label={railLabel} prevLabel={prev} nextLabel={next}>
+          {items.map((item, i) => (
+            <li key={i} className="rail__item">
+              <div className="depoimento">{card(item)}</div>
+            </li>
+          ))}
+        </Rail>
+      ) : (
+        <Rise className="depoimentos__rail">
+          <LoopRail
+            label={railLabel} prevLabel={prev} nextLabel={next} pauseLabel={pause} playLabel={play}
+            items={items.map((item, i) => <div key={i} className="depoimento">{card(item)}</div>)}
+          />
+        </Rise>
+      )}
     </section>
   )
 }

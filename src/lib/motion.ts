@@ -37,6 +37,8 @@ export const DUR = {
   follow: 0.6,
   /** troca de tema: a persiana abrindo o dia ou a noite sobre a pagina */
   theme: 1.1,
+  /** o scroll empurrando o ritmo de uma fita em loop (depoimentos) */
+  push: 0.4,
 } as const
 
 /** Respiro antes da primeira aparicao, para as fontes ja terem assentado. */

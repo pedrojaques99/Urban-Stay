@@ -294,6 +294,8 @@ export const SITE = {
     railLabel: 'Depoimentos de hóspedes',
     prev: 'Depoimento anterior',
     next: 'Próximo depoimento',
+    pause: 'Pausar depoimentos',
+    play: 'Retomar depoimentos',
     items: Array.from({ length: 4 }, () => ({
       quote: 'Gostei bastante, foi tudo bem tranquilo e o resultado ficou ótimo. Recomendo!',
       name: 'Gabriel Oliveira',
