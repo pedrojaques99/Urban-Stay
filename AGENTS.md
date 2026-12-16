@@ -17,7 +17,7 @@ npm run img      # regenerate public/img/opt/*.webp + src/img-manifest.json afte
 node scripts/css-orfao.mjs [--fix]   # list (or remove) CSS rules whose classes no .tsx/.html uses
 ```
 
-## Upgrade 28/09/2026 (branch `upgrade/mobile-first`) — read PLANO.md and AUDIT.md
+## Upgrade 28/09/2026 (merged into `main` 16/12/2026; work on `main`) — read PLANO.md and AUDIT.md
 
 The home is now **one page that sells the stay**. The venue does not operate yet, so the single action is the **waitlist** (`#lista`, "Lista de abertura"). No reviews, ratings or numbers without a source.
 
